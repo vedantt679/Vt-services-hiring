@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers — VT.Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #1E3A5F;
+            --navy-dark: #132741;
+            --gold: #E8B84B;
+            --gold-light: #F5D78E;
+            --bg: #EEF2F7;
+            --white: #FFFFFF;
+            --text: #1A202C;
+            --text-light: #718096;
+            --border: #CBD5E0;
+            --success: #38A169;
+            --error: #E53E3E;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            max-width: 940px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(30, 58, 95, 0.22);
+        }
+
+        /* ── LEFT BRAND PANEL ── */
+        .brand-panel {
+            background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 60%, #2A527A 100%);
+            padding: 44px 36px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before {
+            content: '';
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 240px; height: 240px;
+            border-radius: 50%;
+            background: rgba(232, 184, 75, 0.07);
+        }
+
+        .brand-panel::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; left: -60px;
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            background: rgba(232, 184, 75, 0.05);
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .logo span { color: var(--gold); }
+
+        .tagline {
+            font-size: 11px;
+            color: rgba(255,255,255,0.45);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 400;
+            margin-bottom: 44px;
+        }
+
+        .brand-headline {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.35;
+            margin-bottom: 16px;
+        }
+
+        .brand-headline em {
+            font-style: normal;
+            color: var(--gold);
+        }
+
+        .brand-desc {
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 44px;
+        }
+
+        .step-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: auto;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            opacity: 0.35;
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active { opacity: 1; }
+        .step-item.done { opacity: 0.65; }
+
+        .step-dot {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.45);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .step-item.active .step-dot {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy-dark);
+        }
+
+        .step-item.done .step-dot {
+            background: rgba(56,161,105,0.18);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .step-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.85);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .step-sublabel {
+            font-size: 11px;
+            color: rgba(255,255,255,0.38);
+            margin-top: 2px;
+        }
+
+        /* ── RIGHT FORM PANEL ── */
+        .form-panel {
+            background: var(--white);
+            padding: 44px 40px;
+            display: flex;
+            flex-direction: column;
+            min-height: 640px;
+        }
+
+        /* Progress bar */
+        .progress-bar-wrap { margin-bottom: 32px; }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .progress-pct {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .progress-track {
+            height: 4px;
+            background: var(--bg);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--navy), var(--gold));
+            border-radius: 2px;
+            transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Step panels */
+        .step-panel {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            animation: slideIn 0.32s ease;
+        }
+
+        .step-panel.active { display: flex; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(18px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .step-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .step-subtitle {
+            font-size: 13.5px;
+            color: var(--text-light);
+            margin-bottom: 26px;
+            line-height: 1.6;
+        }
+
+        /* Form fields */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-row.single { grid-template-columns: 1fr; }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        label .req { color: var(--gold); margin-left: 2px; }
+
+        input, select, textarea {
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 11px 14px;
+            font-size: 13.5px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.09);
+        }
+
+        input.error, select.error, textarea.error {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.08);
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%23718096' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+            cursor: pointer;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 108px;
+            line-height: 1.65;
+        }
+
+        .error-msg {
+            font-size: 11.5px;
+            color: var(--error);
+            display: none;
+            margin-top: -2px;
+        }
+
+        /* CV Upload zone */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 28px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .upload-zone:hover, .upload-zone.drag-over {
+            border-color: var(--navy);
+            background: rgba(30, 58, 95, 0.03);
+        }
+
+        .upload-zone.has-file {
+            border-color: var(--success);
+            background: rgba(56, 161, 105, 0.04);
+        }
+
+        .upload-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            border: none;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        .upload-icon { font-size: 34px; margin-bottom: 10px; }
+        .upload-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+        .upload-sub { font-size: 12px; color: var(--text-light); }
+        .upload-filename { font-size: 13px; font-weight: 600; color: var(--success); margin-top: 6px; }
+
+        /* Buttons */
+        .btn-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 22px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-back {
+            background: none;
+            color: var(--text-light);
+            padding-left: 0;
+        }
+
+        .btn-back:hover { color: var(--text); }
+
+        .btn-next {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-next:hover {
+            background: var(--navy-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(30, 58, 95, 0.28);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14px;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Review panel */
+        .review-card {
+            flex: 1;
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 18px 20px;
+            overflow-y: auto;
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 14px;
+        }
+
+        .review-section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            row-gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .review-key { color: var(--text-light); }
+        .review-val { font-weight: 500; word-break: break-word; }
+
+        .review-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 14px 0;
+        }
+
+        .notice-box {
+            background: rgba(232, 184, 75, 0.1);
+            border: 1px solid rgba(232, 184, 75, 0.35);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 12.5px;
+            color: #7A5C00;
+            line-height: 1.65;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 740px) {
+            body { padding: 0; align-items: flex-start; }
+
+            .container {
+                grid-template-columns: 1fr;
+                border-radius: 0;
+                box-shadow: none;
+                min-height: 100vh;
+            }
+
+            .brand-panel {
+                padding: 28px 24px 24px;
+            }
+
+            .brand-headline { font-size: 22px; }
+            .brand-desc { display: none; }
+            .step-list { display: none; }
+
+            .form-panel {
+                padding: 28px 20px;
+                min-height: auto;
+            }
+
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ═══════════════ LEFT BRAND PANEL ═══════════════ -->
+    <div class="brand-panel">
+        <div>
+            <div class="logo">VT<span>.</span>services</div>
+            <div class="tagline">Talent Acquisition Portal</div>
+
+            <h2 class="brand-headline">Your next career move<br><em>starts here.</em></h2>
+            <p class="brand-desc">We connect driven professionals with opportunities that match their ambition. Fill in your details and our HR team will reach out to you personally.</p>
+        </div>
+
+        <ul class="step-list">
+            <li class="step-item active" id="ind-1">
+                <div class="step-dot">01</div>
+                <div>
+                    <div class="step-label">Personal Info</div>
+                    <div class="step-sublabel">Basic contact details</div>
+                </div>
+            </li>
+            <li class="step-item" id="ind-2">
+                <div class="step-dot">02</div>
+                <div>
+                    <div class="step-label">Professional Details</div>
+                    <div class="step-sublabel">Experience & expectations</div>
+                </div>
+            </li>
+            <li class="step-item" id="ind-3">
+                <div class="step-dot">03</div>
+                <div>
+                    <div class="step-label">Upload CV</div>
+                    <div class="step-sublabel">Resume & cover note</div>
+                </div>
+            </li>
+            <li class="step-item" id="ind-4">
+                <div class="step-dot">04</div>
+                <div>
+                    <div class="step-label">Send Application</div>
+                    <div class="step-sublabel">Review & submit via WhatsApp</div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- ═══════════════ RIGHT FORM PANEL ═══════════════ -->
+    <div class="form-panel">
+
+        <!-- Progress bar -->
+        <div class="progress-bar-wrap">
+            <div class="progress-header">
+                <span class="progress-label">Application Progress</span>
+                <span class="progress-pct" id="pct-label">25%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill" style="width:25%"></div>
+            </div>
+        </div>
+
+        <!-- ── STEP 1 : Personal Info ── -->
+        <div class="step-panel active" id="panel-1">
+            <h2 class="step-title">Personal Information</h2>
+            <p class="step-subtitle">Let us know who you are. Fields marked <span style="color:var(--gold)">✦</span> are required.</p>
+
+            <div class="form-row">
+                <div class="field-group">
+                    <label>Full Name <span class="req">✦</span></label>
+                    <input type="text" id="fullName" placeholder="e.g. Rohan Sharma">
+                    <span class="error-msg" id="err-fullName">Please enter your full name</span>
+                </div>
+                <div class="field-group">
+                    <label>Email Address <span class="req">✦</span></label>
+                    <input type="email" id="email" placeholder="you@email.com">
+                    <span class="error-msg" id="err-email">Enter a valid email address</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="field-group">
+                    <label>Phone Number <span class="req">✦</span></label>
+                    <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX">
+                    <span class="error-msg" id="err-phone">Enter a valid phone number (min 10 digits)</span>
+                </div>
+                <div class="field-group">
+                    <label>Current City <span class="req">✦</span></label>
+                    <input type="text" id="city" placeholder="e.g. Bhopal, Madhya Pradesh">
+                    <span class="error-msg" id="err-city">Please enter your city</span>
+                </div>
+            </div>
+
+            <div class="form-row single">
+                <div class="field-group">
+                    <label>LinkedIn Profile <span style="color:var(--text-light);font-weight:400;font-size:11.5px">(optional)</span></label>
+                    <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourname">
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <span></span>
+                <button class="btn btn-next" onclick="goTo(2)">Continue &rarr;</button>
+            </div>
+        </div>
+
+        <!-- ── STEP 2 : Professional Details ── -->
+        <div class="step-panel" id="panel-2">
+            <h2 class="step-title">Professional Details</h2>
+            <p class="step-subtitle">Tell us about your background and what you're looking for.</p>
+
+            <div class="form-row single">
+                <div class="field-group">
+                    <label>Position Applied For <span class="req">✦</span></label>
+                    <input type="text" id="position" placeholder="e.g. Sales Manager, HR Executive, Software Developer">
+                    <span class="error-msg" id="err-position">Please enter the position you are applying for</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="field-group">
+                    <label>Total Experience <span class="req">✦</span></label>
+                    <select id="experience">
+                        <option value="">Select experience</option>
+                        <option>Fresher (0 years)</option>
+                        <option>Less than 1 year</option>
+                        <option>1–2 years</option>
+                        <option>3–5 years</option>
+                        <option>6–10 years</option>
+                        <option>10+ years</option>
+                    </select>
+                    <span class="error-msg" id="err-experience">Please select your experience</span>
+                </div>
+                <div class="field-group">
+                    <label>Highest Qualification <span class="req">✦</span></label>
+                    <select id="qualification">
+                        <option value="">Select qualification</option>
+                        <option>10th / SSC</option>
+                        <option>12th / HSC</option>
+                        <option>Diploma / ITI</option>
+                        <option>B.A. / B.Sc. / B.Com</option>
+                        <option>B.Tech / B.E.</option>
+                        <option>MBA / M.Com / MA</option>
+                        <option>M.Tech / M.E.</option>
+                        <option>PhD</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="error-msg" id="err-qualification">Please select your qualification</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="field-group">
+                    <label>Current CTC (per annum) <span style="color:var(--text-light);font-weight:400;font-size:11.5px">(optional)</span></label>
+                    <input type="text" id="currentCtc" placeholder="e.g. ₹3.5 LPA or Fresher">
+                </div>
+                <div class="field-group">
+                    <label>Expected CTC <span class="req">✦</span></label>
+                    <input type="text" id="expectedCtc" placeholder="e.g. ₹5 LPA">
+                    <span class="error-msg" id="err-expectedCtc">Please enter your expected CTC</span>
+                </div>
+            </div>
+
+            <div class="form-row single">
+                <div class="field-group">
+                    <label>Notice Period / Joining Availability <span class="req">✦</span></label>
+                    <select id="noticePeriod">
+                        <option value="">Select notice period</option>
+                        <option>Immediate Joiner</option>
+                        <option>Within 1 week</option>
+                        <option>15 days</option>
+                        <option>30 days</option>
+                        <option>45 days</option>
+                        <option>60 days</option>
+                        <option>90 days</option>
+                    </select>
+                    <span class="error-msg" id="err-noticePeriod">Please select your notice period</span>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-back" onclick="goTo(1)">&larr; Back</button>
+                <button class="btn btn-next" onclick="goTo(3)">Continue &rarr;</button>
+            </div>
+        </div>
+
+        <!-- ── STEP 3 : CV Upload ── -->
+        <div class="step-panel" id="panel-3">
+            <h2 class="step-title">Upload Your CV</h2>
+            <p class="step-subtitle">Attach your resume and write a brief note about yourself.</p>
+
+            <div class="field-group">
+                <label>CV / Resume <span class="req">✦</span></label>
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="cvFile" accept=".pdf,.doc,.docx" onchange="handleFile(this)">
+                    <div id="upload-default">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-title">Drag &amp; drop your CV here</div>
+                        <div class="upload-sub">or click to browse &nbsp;·&nbsp; PDF, DOC, DOCX accepted &nbsp;·&nbsp; Max 5 MB</div>
+                    </div>
+                    <div id="upload-done" style="display:none">
+                        <div class="upload-icon">✅</div>
+                        <div class="upload-filename" id="filename-display"></div>
+                        <div class="upload-sub" style="margin-top:4px">Tap to change file</div>
+                    </div>
+                </div>
+                <span class="error-msg" id="err-cvFile">Please upload your CV before continuing</span>
+            </div>
+
+            <div class="field-group">
+                <label>Brief About Yourself <span class="req">✦</span></label>
+                <textarea id="coverNote" placeholder="Tell us briefly about your background, key skills, and why you're interested in this role…"></textarea>
+                <span class="error-msg" id="err-coverNote">Please write at least a brief note about yourself (min 20 characters)</span>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-back" onclick="goTo(2)">&larr; Back</button>
+                <button class="btn btn-next" onclick="goTo(4)">Review Application &rarr;</button>
+            </div>
+        </div>
+
+        <!-- ── STEP 4 : Review & Send ── -->
+        <div class="step-panel" id="panel-4">
+            <h2 class="step-title">Review &amp; Send</h2>
+            <p class="step-subtitle">Confirm your details below, then tap Send to submit via WhatsApp.</p>
+
+            <div class="review-card" id="review-content"></div>
+
+            <div class="notice-box">
+                📎 <strong>After clicking Send:</strong> WhatsApp will open with your details pre-filled as a message. Please also <strong>attach your CV file</strong> in that same chat window before hitting send.
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-back" onclick="goTo(3)">&larr; Edit</button>
+                <button class="btn btn-next btn-whatsapp" onclick="sendWhatsApp()">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    Send via WhatsApp
+                </button>
+            </div>
+        </div>
+
+    </div><!-- /form-panel -->
+</div><!-- /container -->
+
+<script>
+    let currentStep = 1;
+    const progressMap = { 1: 25, 2: 50, 3: 75, 4: 100 };
+
+    /* ─── Navigation ─── */
+    function goTo(step) {
+        if (step > currentStep && !validate(currentStep)) return;
+
+        // Leave current
+        document.getElementById('panel-' + currentStep).classList.remove('active');
+
+        currentStep = step;
+
+        // Activate new panel
+        document.getElementById('panel-' + currentStep).classList.add('active');
+
+        // Update side indicators
+        for (let i = 1; i <= 4; i++) {
+            const ind = document.getElementById('ind-' + i);
+            ind.classList.remove('active', 'done');
+            if (i === currentStep)      ind.classList.add('active');
+            else if (i < currentStep)   ind.classList.add('done');
+        }
+
+        // Progress bar
+        const pct = progressMap[currentStep];
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('pct-label').textContent = pct + '%';
+
+        if (currentStep === 4) buildReview();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ─── Validation ─── */
+    function validate(step) {
+        const rules = {
+            1: [
+                { id: 'fullName',  errId: 'err-fullName',  test: v => v.trim().length > 1 },
+                { id: 'email',     errId: 'err-email',     test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+                { id: 'phone',     errId: 'err-phone',     test: v => v.replace(/\D/g,'').length >= 10 },
+                { id: 'city',      errId: 'err-city',      test: v => v.trim().length > 1 },
+            ],
+            2: [
+                { id: 'position',     errId: 'err-position',     test: v => v.trim().length > 1 },
+                { id: 'experience',   errId: 'err-experience',   test: v => v !== '' },
+                { id: 'qualification',errId: 'err-qualification',test: v => v !== '' },
+                { id: 'expectedCtc',  errId: 'err-expectedCtc',  test: v => v.trim().length > 0 },
+                { id: 'noticePeriod', errId: 'err-noticePeriod', test: v => v !== '' },
+            ],
+            3: [
+                { id: 'cvFile',     errId: 'err-cvFile',     test: _ => document.getElementById('cvFile').files.length > 0 },
+                { id: 'coverNote',  errId: 'err-coverNote',  test: v => v.trim().length >= 20 },
+            ]
+        };
+
+        const set = rules[step];
+        if (!set) return true;
+        let ok = true;
+
+        set.forEach(r => {
+            const el  = document.getElementById(r.id);
+            const err = document.getElementById(r.errId);
+            const val = el ? el.value : '';
+            if (!r.test(val)) {
+                if (el) el.classList.add('error');
+                if (err) err.style.display = 'block';
+                ok = false;
+            } else {
+                if (el) el.classList.remove('error');
+                if (err) err.style.display = 'none';
+            }
+        });
+
+        return ok;
+    }
+
+    // Clear error on input
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+        el.addEventListener('input', () => {
+            el.classList.remove('error');
+            const errEl = document.getElementById('err-' + el.id);
+            if (errEl) errEl.style.display = 'none';
+        });
+    });
+
+    /* ─── File upload ─── */
+    function handleFile(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const zone = document.getElementById('uploadZone');
+        zone.classList.add('has-file');
+        document.getElementById('upload-default').style.display = 'none';
+        document.getElementById('upload-done').style.display   = 'block';
+        document.getElementById('filename-display').textContent = '📎 ' + file.name;
+        document.getElementById('err-cvFile').style.display = 'none';
+        document.getElementById('cvFile').classList.remove('error');
+    }
+
+    // Drag & drop
+    const zone = document.getElementById('uploadZone');
+    zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const dt = e.dataTransfer;
+        if (dt.files.length) {
+            try {
+                document.getElementById('cvFile').files = dt.files;
+            } catch(_) {}
+            handleFile({ files: dt.files });
+        }
+    });
+
+    /* ─── Review builder ─── */
+    function getFormData() {
+        const cv = document.getElementById('cvFile');
+        return {
+            fullName:      document.getElementById('fullName').value.trim(),
+            email:         document.getElementById('email').value.trim(),
+            phone:         document.getElementById('phone').value.trim(),
+            city:          document.getElementById('city').value.trim(),
+            linkedin:      document.getElementById('linkedin').value.trim(),
+            position:      document.getElementById('position').value.trim(),
+            experience:    document.getElementById('experience').value,
+            qualification: document.getElementById('qualification').value,
+            currentCtc:    document.getElementById('currentCtc').value.trim() || 'Not disclosed',
+            expectedCtc:   document.getElementById('expectedCtc').value.trim(),
+            noticePeriod:  document.getElementById('noticePeriod').value,
+            coverNote:     document.getElementById('coverNote').value.trim(),
+            cvName:        cv.files.length ? cv.files[0].name : 'Not uploaded'
+        };
+    }
+
+    function row(key, val) {
+        return `<div class="review-key">${key}</div><div class="review-val">${val}</div>`;
+    }
+
+    function buildReview() {
+        const d = getFormData();
+        document.getElementById('review-content').innerHTML = `
+            <div class="review-section-title">👤 Personal Information</div>
+            <div class="review-grid">
+                ${row('Name', d.fullName)}
+                ${row('Email', d.email)}
+                ${row('Phone', d.phone)}
+                ${row('City', d.city)}
+                ${d.linkedin ? row('LinkedIn', `<a href="${d.linkedin}" target="_blank" style="color:var(--navy)">${d.linkedin}</a>`) : ''}
+            </div>
+
+            <hr class="review-divider">
+
+            <div class="review-section-title">💼 Professional Details</div>
+            <div class="review-grid">
+                ${row('Position', d.position)}
+                ${row('Experience', d.experience)}
+                ${row('Qualification', d.qualification)}
+                ${row('Current CTC', d.currentCtc)}
+                ${row('Expected CTC', d.expectedCtc)}
+                ${row('Notice Period', d.noticePeriod)}
+            </div>
+
+            <hr class="review-divider">
+
+            <div class="review-section-title">📝 About the Candidate</div>
+            <div style="color:var(--text);font-size:13px;line-height:1.75;white-space:pre-wrap;">${escHtml(d.coverNote)}</div>
+
+            <hr class="review-divider">
+
+            <div class="review-section-title">📎 CV / Resume</div>
+            <div style="color:var(--success);font-weight:600;font-size:13px;">${escHtml(d.cvName)}</div>
+        `;
+    }
+
+    function escHtml(str) {
+        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    /* ─── WhatsApp Send ─── */
+    function sendWhatsApp() {
+        const d = getFormData();
+        const msg =
+`🌟 *NEW JOB APPLICATION — VT.Services*
+
+👤 *PERSONAL DETAILS*
+• Name: ${d.fullName}
+• Email: ${d.email}
+• Phone: ${d.phone}
+• City: ${d.city}${d.linkedin ? '\n• LinkedIn: ' + d.linkedin : ''}
+
+💼 *PROFESSIONAL DETAILS*
+• Position Applied: ${d.position}
+• Experience: ${d.experience}
+• Qualification: ${d.qualification}
+• Current CTC: ${d.currentCtc}
+• Expected CTC: ${d.expectedCtc}
+• Notice Period: ${d.noticePeriod}
+
+📝 *ABOUT THE CANDIDATE*
+${d.coverNote}
+
+📎 *CV File:* ${d.cvName}
+_(Please see CV attached in next message)_
+
+---
+_Submitted via VT.Services Careers Portal_`;
+
+        const waURL = `https://api.whatsapp.com/send?phone=919575957549&text=${encodeURIComponent(msg)}`;
+        window.open(waURL, '_blank');
+    }
+</script>
+</body>
+</html>
